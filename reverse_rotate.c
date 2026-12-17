@@ -23,17 +23,17 @@ static int	rev_rotate(t_stack **s)
 void	rra(t_stack **a)
 {
 	if (rev_rotate(a))
-		write(1, "rra\n", 4);
+		count_operation("rra\n");
 }
 
 void	rrb(t_stack **b)
 {
 	if (rev_rotate(b))
-		write(1, "rrb\n", 4);
+		count_operation("rrb\n");
 }
 
 void	rrr(t_stack **a, t_stack **b)
 {
 	if (rev_rotate(a) + rev_rotate(b))
-		write(1, "rrr\n", 4);
+		count_operation("rrr\n");
 }

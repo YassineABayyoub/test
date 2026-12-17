@@ -12,22 +12,6 @@
 
 #include "push_swap.h"
 
-int	stack_size(t_stack *head)
-{
-	t_stack	*cur;
-	int		n;
-
-	if (!head)
-		return (0);
-	n = 1;
-	cur = head->next;
-	while (cur != head)
-	{
-		n++;
-		cur = cur->next;
-	}
-	return (n);
-}
 
 void	assign_index(t_stack *a)
 {
@@ -51,22 +35,6 @@ void	assign_index(t_stack *a)
 		if (cur == a)
 			break ;
 	}
-}
-
-int	is_sorted(t_stack *head)
-{
-	t_stack	*cur;
-
-	if (!head)
-		return (1);
-	cur = head;
-	while (cur->next != head)
-	{
-		if (cur->val > cur->next->val)
-			return (0);
-		cur = cur->next;
-	}
-	return (1);
 }
 
 void	radix_sort(t_stack **a, t_stack **b)

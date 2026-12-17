@@ -54,4 +54,11 @@ void	bubble_sort(t_stack **a);
 int		is_sorted(t_stack *head);
 void	radix_sort(t_stack **a, t_stack **b);
 
+extern unsigned long	g_operations;
+extern int				g_silent;
+int	stack_size(t_stack *head);
+void	assign_index(t_stack *a);
+
+void	count_operation(const char *operation);
+
 #endif
