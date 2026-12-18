@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bubble_sort.c                                      :+:      :+:    :+:   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yabouayy <yabouayy@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                + +#+#+#+#+#+ +#+           */
-/*   Created: 2026/12/09 06:59:43 by yabouayy          #+#    #+#             */
-/*   Updated: 2026/12/09 06:59:43 by yabouayy         ###   ########.fr       */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/18 15:26:23 by yabouayy          #+#    #+#             */
+/*   Updated: 2026/12/18 15:26:23 by yabouayy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,28 +43,4 @@ int	is_sorted(t_stack *head)
 		cur = cur->next;
 	}
 	return (1);
-}
-
-static void	bubble_pass(t_stack **a, int n)
-{
-	int	i;
-
-	i = 0;
-	while (i < n - 1)
-	{
-		if ((*a)->val > (*a)->next->val)
-			sa(a);
-		ra(a);
-		i++;
-	}
-	ra(a);
-}
-
-void	bubble_sort(t_stack **a)
-{
-	int	n;
-
-	n = stack_size(*a);
-	while (!is_sorted(*a))
-		bubble_pass(a, n);
 }

@@ -50,15 +50,10 @@ void	rra(t_stack **a);
 void	rrb(t_stack **b);
 void	rrr(t_stack **a, t_stack **b);
 
-void	bubble_sort(t_stack **a);
 int		is_sorted(t_stack *head);
+int		stack_size(t_stack *head);
+
+void	bubble_sort(t_stack **a);
 void	radix_sort(t_stack **a, t_stack **b);
-
-extern unsigned long	g_operations;
-extern int				g_silent;
-int	stack_size(t_stack *head);
-void	assign_index(t_stack *a);
-
-void	count_operation(const char *operation);
 
 #endif

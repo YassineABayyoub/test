@@ -12,7 +12,6 @@
 
 #include "push_swap.h"
 
-
 void	assign_index(t_stack *a)
 {
 	t_stack	*cur;

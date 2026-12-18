@@ -27,17 +27,17 @@ static int	swap(t_stack **s)
 void	sa(t_stack **a)
 {
 	if (swap(a))
-		count_operation("sa\n");
+		write(1, "sa\n", 2);
 }
 
 void	sb(t_stack **b)
 {
 	if (swap(b))
-		count_operation("sb\n");
+		write(1, "sb\n", 2);
 }
 
 void	ss(t_stack **a, t_stack **b)
 {
 	if (swap(a) + swap(b))
-		count_operation("ss\n");
+		write(1, "ss\n", 2);
 }

@@ -50,7 +50,7 @@ void	pa(t_stack **a, t_stack **b)
 	if (!*b)
 		return ;
 	insert_top(a, pop(b));
-	count_operation("pa\n");
+	write(1, "pa\n", 2);
 }
 
 void	pb(t_stack **a, t_stack **b)
@@ -58,5 +58,5 @@ void	pb(t_stack **a, t_stack **b)
 	if (!*a)
 		return ;
 	insert_top(b, pop(a));
-	count_operation("pb\n");
+	write(1, "pb\n", 2);
 }
