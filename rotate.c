@@ -23,17 +23,17 @@ static int	rotate(t_stack **s)
 void	ra(t_stack **a)
 {
 	if (rotate(a))
-		write(1, "ra\n", 2);
+		write(1, "ra\n", 3);
 }
 
 void	rb(t_stack **b)
 {
 	if (rotate(b))
-		write(1, "rb\n", 2);
+		write(1, "rb\n", 3);
 }
 
 void	rr(t_stack **a, t_stack **b)
 {
 	if (rotate(a) + rotate(b))
-		write(1, "rr\n", 2);
+		write(1, "rr\n", 3);
 }

@@ -52,8 +52,10 @@ void	rrr(t_stack **a, t_stack **b);
 
 int		is_sorted(t_stack *head);
 int		stack_size(t_stack *head);
+void	assign_index(t_stack *a);
 
 void	bubble_sort(t_stack **a);
 void	radix_sort(t_stack **a, t_stack **b);
+void	insertion_sort(t_stack **a, t_stack **b);
 
 #endif

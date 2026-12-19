@@ -10,31 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
-
-void	assign_index(t_stack *a)
-{
-	t_stack	*cur;
-	t_stack	*other;
-
-	cur = a;
-	while (1)
-	{
-		cur->idx = 0;
-		other = a;
-		while (1)
-		{
-			if (other->val < cur->val)
-				cur->idx++;
-			other = other->next;
-			if (other == a)
-				break ;
-		}
-		cur = cur->next;
-		if (cur == a)
-			break ;
-	}
-}
+#include "../push_swap.h"
 
 void	radix_sort(t_stack **a, t_stack **b)
 {
