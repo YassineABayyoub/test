@@ -20,10 +20,8 @@ int	main(int ac, char **av)
 
 	a = build_stack(ac, av, &option);
 	b = NULL;
-	if (!is_sorted(a))
-	{
-		insertion_sort(&a, &b);
-	}
+	push_swap(&a, &b, option);
+	selection_sort(&a, &b);
 	free_stack(&a);
 	return (0);
 }

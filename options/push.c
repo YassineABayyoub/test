@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static t_stack	*pop(t_stack **s)
 {
@@ -51,6 +51,7 @@ void	pa(t_stack **a, t_stack **b)
 		return ;
 	insert_top(a, pop(b));
 	write(1, "pa\n", 3);
+	op_count()[3]++;
 }
 
 void	pb(t_stack **a, t_stack **b)
@@ -59,4 +60,5 @@ void	pb(t_stack **a, t_stack **b)
 		return ;
 	insert_top(b, pop(a));
 	write(1, "pb\n", 3);
+	op_count()[4]++;
 }

@@ -50,12 +50,16 @@ void	rra(t_stack **a);
 void	rrb(t_stack **b);
 void	rrr(t_stack **a, t_stack **b);
 
+void	push_swap(t_stack **a, t_stack **b, int option);
 int		is_sorted(t_stack *head);
 int		stack_size(t_stack *head);
 void	assign_index(t_stack *a);
+int		*op_count(void);
+void	print_bench(float disorder, int asked, int used);
 
-void	bubble_sort(t_stack **a);
+
 void	radix_sort(t_stack **a, t_stack **b);
 void	insertion_sort(t_stack **a, t_stack **b);
+void	selection_sort(t_stack **a, t_stack **b);
 
 #endif

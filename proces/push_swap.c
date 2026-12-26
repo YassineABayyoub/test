@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	assign_index(t_stack *a)
 {
@@ -67,4 +67,35 @@ int	is_sorted(t_stack *head)
 		cur = cur->next;
 	}
 	return (1);
+}
+
+static int	pick_strategy(float disorder)
+{
+	if (disorder < 0.2)
+		return (1);
+	if (disorder < 0.5)
+		return (2);
+	return (3);
+}
+
+void	push_swap(t_stack **a, t_stack **b, int option)
+{
+	int		strategy;
+	float	disorder;
+
+	disorder = compute_disorder(*a);
+	strategy = option % 10;
+	if (strategy == 0 || strategy == 4)
+		strategy = pick_strategy(disorder);
+	if (!is_sorted(*a))
+	{
+		if (strategy == 1)
+			insertion_sort(a, b);
+		else if (strategy == 2)
+			chunk_sort(a, b);
+		else
+			radix_sort(a, b);
+	}
+	if (option >= 10)
+		print_bench(disorder, option % 10, strategy);
 }

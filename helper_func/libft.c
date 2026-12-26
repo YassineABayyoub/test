@@ -1,43 +1,42 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap.c                                             :+:      :+:    :+:   */
+/*   libft.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yabouayy <yabouayy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                + +#+#+#+#+#+ +#+           */
-/*   Created: 2026/12/09 05:37:30 by yabouayy          #+#    #+#             */
-/*   Updated: 2026/12/09 05:37:30 by yabouayy         ###   ########.fr       */
+/*   Created: 2026/12/09 01:28:04 by yabouayy          #+#    #+#             */
+/*   Updated: 2026/12/09 01:28:04 by yabouayy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-static int	swap(t_stack **s)
+size_t	ft_strlen(const char *str)
 {
-	int	tmp;
+	size_t	len;
 
-	if (!*s || (*s)->next == *s)
-		return (0);
-	tmp = (*s)->val;
-	(*s)->val = (*s)->next->val;
-	(*s)->next->val = tmp;
-	return (1);
+	len = 0;
+	while (str[len])
+		len++;
+	return (len);
 }
 
-void	sa(t_stack **a)
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
-	if (swap(a))
-		write(1, "sa\n", 3);
+	size_t	i;
+
+	i = 0;
+	while (i < n && (s1[i] || s2[i]))
+	{
+		if (s1[i] != s2[i])
+			return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+		i++;
+	}
+	return (0);
 }
 
-void	sb(t_stack **b)
+int	ft_isdigit(int c)
 {
-	if (swap(b))
-		write(1, "sb\n", 3);
-}
-
-void	ss(t_stack **a, t_stack **b)
-{
-	if (swap(a) + swap(b))
-		write(1, "ss\n", 3);
+	return (c >= '0' && c <= '9');
 }

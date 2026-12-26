@@ -1,42 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   libft.c                                            :+:      :+:    :+:   */
+/*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yabouayy <yabouayy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                + +#+#+#+#+#+ +#+           */
-/*   Created: 2026/12/09 01:28:04 by yabouayy          #+#    #+#             */
-/*   Updated: 2026/12/09 01:28:04 by yabouayy         ###   ########.fr       */
+/*   Created: 2026/12/09 05:39:20 by yabouayy          #+#    #+#             */
+/*   Updated: 2026/12/09 05:39:20 by yabouayy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-size_t	ft_strlen(const char *str)
+static int	rev_rotate(t_stack **s)
 {
-	size_t	len;
-
-	len = 0;
-	while (str[len])
-		len++;
-	return (len);
+	if (!*s || (*s)->next == *s)
+		return (0);
+	*s = (*s)->prev;
+	return (1);
 }
 
-int	ft_strncmp(const char *s1, const char *s2, size_t n)
+void	rra(t_stack **a)
 {
-	size_t	i;
-
-	i = 0;
-	while (i < n && (s1[i] || s2[i]))
-	{
-		if (s1[i] != s2[i])
-			return ((unsigned char)s1[i] - (unsigned char)s2[i]);
-		i++;
-	}
-	return (0);
+	if (rev_rotate(a))
+		write(1, "rra\n", 4);
 }
 
-int	ft_isdigit(int c)
+void	rrb(t_stack **b)
 {
-	return (c >= '0' && c <= '9');
+	if (rev_rotate(b))
+		write(1, "rrb\n", 4);
+}
+
+void	rrr(t_stack **a, t_stack **b)
+{
+	if (rev_rotate(a) + rev_rotate(b))
+		write(1, "rrr\n", 4);
 }

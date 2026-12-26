@@ -1,39 +1,43 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   reverse_rotate.c                                   :+:      :+:    :+:   */
+/*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yabouayy <yabouayy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                + +#+#+#+#+#+ +#+           */
-/*   Created: 2026/12/09 05:39:20 by yabouayy          #+#    #+#             */
-/*   Updated: 2026/12/09 05:39:20 by yabouayy         ###   ########.fr       */
+/*   Created: 2026/12/09 05:37:30 by yabouayy          #+#    #+#             */
+/*   Updated: 2026/12/09 05:37:30 by yabouayy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-static int	rev_rotate(t_stack **s)
+static int	swap(t_stack **s)
 {
+	int	tmp;
+
 	if (!*s || (*s)->next == *s)
 		return (0);
-	*s = (*s)->prev;
+	tmp = (*s)->val;
+	(*s)->val = (*s)->next->val;
+	(*s)->next->val = tmp;
 	return (1);
 }
 
-void	rra(t_stack **a)
+void	sa(t_stack **a)
 {
-	if (rev_rotate(a))
-		write(1, "rra\n", 4);
+	if (swap(a))
+		write(1, "sa\n", 3);
 }
 
-void	rrb(t_stack **b)
+void	sb(t_stack **b)
 {
-	if (rev_rotate(b))
-		write(1, "rrb\n", 4);
+	if (swap(b))
+		write(1, "sb\n", 3);
 }
 
-void	rrr(t_stack **a, t_stack **b)
+void	ss(t_stack **a, t_stack **b)
 {
-	if (rev_rotate(a) + rev_rotate(b))
-		write(1, "rrr\n", 4);
+	if (swap(a) + swap(b))
+		write(1, "ss\n", 3);
 }
